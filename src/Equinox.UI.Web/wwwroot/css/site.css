@@ -69,3 +69,296 @@ body {
   white-space: nowrap;
   line-height: 60px; /* Vertically center the text there */
 }
+
+/* Página Sobre
+-------------------------------------------------- */
+.about-page {
+  --about-primary: #1b6ec2;
+  --about-primary-soft: #e8f1fb;
+  --about-ink: #1f2933;
+  --about-muted: #616e7c;
+  --about-border: #e4e7eb;
+  color: var(--about-ink);
+  padding-bottom: 2rem;
+}
+
+.about-hero {
+  background: linear-gradient(135deg, #1f2933 0%, #243b53 55%, #1b6ec2 100%);
+  color: #fff;
+  border-radius: .75rem;
+  padding: 3rem 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 .75rem 2rem rgba(31, 41, 51, .18);
+}
+.about-eyebrow {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  padding: .25rem .75rem;
+  margin-bottom: 1rem;
+}
+.about-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: .75rem;
+}
+.about-lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 42rem;
+  color: rgba(255, 255, 255, .85);
+  margin-bottom: 1.75rem;
+}
+.about-hero-actions .btn {
+  font-weight: 600;
+  padding: .55rem 1.1rem;
+  margin: 0 .5rem .5rem 0;
+}
+.about-hero-actions .btn-light {
+  color: #1f2933;
+}
+.about-note {
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .6);
+  margin: 1rem 0 0;
+}
+
+.about-section {
+  margin-bottom: 3rem;
+}
+.about-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin-bottom: .35rem;
+}
+.about-subtitle {
+  color: var(--about-muted);
+  margin-bottom: 1.5rem;
+  max-width: 46rem;
+}
+
+/* Cards de funcionalidades */
+.feature-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--about-border);
+  border-radius: .75rem;
+  padding: 1.5rem;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(27, 110, 194, .35);
+  box-shadow: 0 .75rem 1.5rem rgba(31, 41, 51, .08);
+}
+.feature-icon {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .6rem;
+  background: var(--about-primary-soft);
+  color: var(--about-primary);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.feature-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+.feature-card p {
+  color: var(--about-muted);
+  font-size: .95rem;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+.feature-link {
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--about-primary);
+}
+.feature-link i {
+  font-size: .75rem;
+  margin-left: .25rem;
+  transition: transform .2s ease;
+}
+.feature-link:hover {
+  text-decoration: none;
+}
+.feature-link:hover i {
+  transform: translateX(3px);
+}
+.feature-tag {
+  align-self: flex-start;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--about-primary);
+  background: var(--about-primary-soft);
+  border-radius: 999px;
+  padding: .2rem .65rem;
+}
+
+/* Camadas da arquitetura */
+.layer-list {
+  border: 1px solid var(--about-border);
+  border-radius: .75rem;
+  overflow: hidden;
+}
+.layer {
+  display: flex;
+  border-left: 4px solid transparent;
+  background: #fff;
+}
+.layer + .layer {
+  border-top: 1px solid var(--about-border);
+}
+.layer-name {
+  flex: 0 0 11rem;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: #f8f9fb;
+}
+.layer-items {
+  flex: 1;
+  padding: .75rem 1.25rem;
+}
+.layer-items > div {
+  padding: .3rem 0;
+  color: var(--about-muted);
+}
+.layer-items code {
+  display: inline-block;
+  min-width: 17rem;
+  color: var(--about-ink);
+  font-weight: 600;
+  margin-right: .5rem;
+}
+.layer-ui     { border-left-color: #1b6ec2; }
+.layer-app    { border-left-color: #2bb0ed; }
+.layer-domain { border-left-color: #27ab83; }
+.layer-infra  { border-left-color: #9aa5b1; }
+
+@media (max-width: 767.98px) {
+  .layer { flex-direction: column; }
+  .layer-name { flex-basis: auto; padding-bottom: .5rem; }
+  .layer-items code { display: block; min-width: 0; }
+}
+
+/* Fluxo numerado */
+.flow-steps {
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+  margin: 1.25rem 0 1rem;
+}
+.flow-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 1.25rem 3rem;
+  color: var(--about-muted);
+}
+.flow-steps li strong {
+  color: var(--about-ink);
+}
+.flow-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -.1rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--about-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flow-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1rem - 1px);
+  top: 2rem;
+  bottom: .1rem;
+  width: 2px;
+  background: var(--about-border);
+}
+.about-hint {
+  font-size: .9rem;
+  color: var(--about-muted);
+  background: #f8f9fb;
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  margin: 0;
+}
+
+/* Painel lateral */
+.side-panel {
+  height: 100%;
+  background: #f8f9fb;
+  border: 1px solid var(--about-border);
+  border-radius: .75rem;
+  padding: 1.5rem;
+}
+.tech-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+.tech-list li {
+  font-size: .85rem;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid var(--about-border);
+  border-radius: 999px;
+  padding: .3rem .8rem;
+  margin: 0 .4rem .5rem 0;
+}
+.run-block {
+  background: #1f2933;
+  color: #e4e7eb;
+  border-radius: .5rem;
+  padding: 1rem;
+  font-size: .85rem;
+  margin: 0;
+}
+.run-block code {
+  color: inherit;
+}
+
+/* Créditos */
+.about-credits {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--about-border);
+  padding-top: 1.5rem;
+  color: var(--about-muted);
+}
+.about-credits > i {
+  font-size: 1.5rem;
+  margin-right: .75rem;
+  color: var(--about-ink);
+}
+
+@media (max-width: 575.98px) {
+  .about-hero { padding: 2rem 1.25rem; }
+  .about-hero h1 { font-size: 1.75rem; }
+}
