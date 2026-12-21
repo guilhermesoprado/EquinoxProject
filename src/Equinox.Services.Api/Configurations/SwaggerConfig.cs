@@ -1,4 +1,4 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.OpenApi;
 
 namespace Equinox.Services.Api.Configurations
 {
@@ -31,18 +31,11 @@ namespace Equinox.Services.Api.Configurations
                     Type = SecuritySchemeType.ApiKey
                 });
 
-                s.AddSecurityRequirement(new OpenApiSecurityRequirement
+                s.AddSecurityRequirement(document => new OpenApiSecurityRequirement
                 {
                     {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        new string[] {}
+                        new OpenApiSecuritySchemeReference("Bearer", document),
+                        new List<string>()
                     }
                 });
 

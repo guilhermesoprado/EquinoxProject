@@ -8,6 +8,7 @@ A migração de .NET ficou fora da revisão, por ser outra tarefa. **Padrão** i
 
 | # | Melhoria | Risco hoje | Risco de mexer | Situação |
 |---|---|---|---|---|
+| 13 | API sem banco em Development | Alto | Baixo | **Prioridade máxima: primeira da próxima leva** |
 | 1 | XSS no histórico de clientes | Crítico | Baixo | Aplicada |
 | 2 | Histórico compartilhado entre requisições | Alto | Baixo | Aplicada |
 | 3 | Evento gravado antes do cliente | Alto | Médio | Aplicada |
@@ -20,6 +21,27 @@ A migração de .NET ficou fora da revisão, por ser outra tarefa. **Padrão** i
 | 10 | Falta de testes de comportamento | Médio | Baixo | Sem decisão |
 | 11 | Banco SQL Server sem migrations | Médio | Médio | Sem decisão |
 | 12 | Mensagens em inglês e aviso de exclusão perdido | Baixo | Baixo | Sem decisão |
+
+## Prioridade máxima
+
+Primeiro item da próxima leva de correções, antes de qualquer outro desta lista.
+
+### 13. API sem banco em Development
+
+- **Onde:** `src/Equinox.Services.Api/Configurations/DatabaseConfig.cs:12-16`
+- **Problema:** o Swagger abre, mas os clientes respondem 500. O login falhou antes da migração com a connection string de SQL Server; em 20/12/2026 ele funcionou com uma cópia do banco local. Na prática, a API não pode ser usada nem testada em Development.
+- **Causa:** a API usa sempre SQL Server para clientes e eventos, enquanto o Identity usa SQLite em Development (`AspNetIdentityConfig.cs:42-46`). Os dois leem a mesma `DefaultConnection`, que só pode servir a um deles. O site não tem o problema porque usa SQLite nos três contextos.
+- **Evidência:** em 20/12/2026, a listagem de clientes falhou com `Cannot open database "Equinox" requested by the login`, no servidor `(localdb)\mssqllocaldb`. O login com JWT funcionou nesse dia com a cópia do banco, então a falha anterior do login não foi reproduzida; está registrada no `CLAUDE.md`.
+- **O que fazer:**
+  1. Em `DatabaseConfig.cs` da API, usar `UseSqlite` em Development para `EquinoxContext` e `EventStoreSqlContext`, como em `src/Equinox.UI.Web/Configurations/DatabaseConfig.cs:12-21`. Manter SQL Server nos outros ambientes. Não exige pacote novo: o SQLite já chega pelo projeto do Identity.
+  2. Em `src/Equinox.Services.Api/appsettings.Development.json`, apontar a `DefaultConnection` para o banco do site. Valor sugerido, a validar: `Data Source=../Equinox.UI.Web/EquinoxProject.db`. O caminho é relativo à pasta de execução, que com `dotnet run` é a do projeto da API. O Claude não tem acesso a esse arquivo, então a edição é manual.
+  3. Subir o site ao menos uma vez antes da API: é ele que aplica as migrations e cria o usuário inicial. A API não faz isso.
+  4. Atualizar o `CLAUDE.md` ("Limite da API em Development") e o `docs/arquitetura.md` (tabela de bancos e aviso sobre a `DefaultConnection`).
+- **Como conferir:** com o site já iniciado uma vez, `GET /customer` responde 200 com os mesmos clientes do site, `POST /account/enter` devolve um JWT, e `POST /customer` com esse token grava o cliente e o evento. Rodar também `dotnet test Equinox.sln`.
+- **Ganho:** API utilizável em Development, sem depender de SQL Server.
+- **Alternativa descartada:** criar o banco `Equinox` no SQL Server. O login continuaria quebrado e não há migrations de SQL Server (item 11).
+- **Atenção:** site e API passam a gravar no mesmo arquivo, e o SQLite aceita uma gravação por vez. Para desenvolvimento, é suficiente.
+- **Situação:** pendente.
 
 ## Aceitas
 
@@ -128,6 +150,6 @@ A migração de .NET ficou fora da revisão, por ser outra tarefa. **Padrão** i
 
 ## Limites da revisão
 
-- Os itens 2, 3 e 4 foram reproduzidos em um programa à parte. Os demais vêm da leitura do código.
+- Os itens 2, 3 e 4 foram reproduzidos em um programa à parte, e o 13 apareceu com a API rodando. Os demais vêm da leitura do código.
 - Os `appsettings` não foram lidos, então não se sabe se já há segredos versionados.
 - Nada foi testado com SQL Server, e os pacotes não foram verificados quanto a vulnerabilidades.
