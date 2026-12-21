@@ -22,7 +22,7 @@ dotnet run --project src/Equinox.Services.Api --no-launch-profile -- --environme
 
 - **Site:** inicie sempre em segundo plano com `dotnet watch` e monitore a saída até `Now listening on`, ou até aparecer um erro. Só então acesse as páginas.
 - **API:** inicie também em segundo plano. O comando ignora o perfil porque o SDK rejeita o `launchSettings.json` dela (`dotnetRunMessages` está como texto) e, sem as URLs, ela sobe só em HTTP.
-- **Limite da API em Development:** o Swagger abre, mas login e clientes respondem 500. O Identity usa SQLite com uma connection string de SQL Server, e clientes e eventos exigem o banco `Equinox` no SQL Server.
+- **Limite da API em Development:** o Swagger abre e os clientes respondem 500. O Identity usa SQLite com uma connection string de SQL Server, e clientes e eventos exigem o banco `Equinox` no SQL Server. O login com JWT funcionou em 20/12/2026 com uma cópia do banco local, mas falhou antes da migração com a connection string de SQL Server (não reproduzido).
 - Se o build acusar arquivo em uso, encerre o site e a API que você iniciou.
 
 ## Convenções

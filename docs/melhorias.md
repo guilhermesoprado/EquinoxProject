@@ -29,9 +29,9 @@ Primeiro item da próxima leva de correções, antes de qualquer outro desta lis
 ### 13. API sem banco em Development
 
 - **Onde:** `src/Equinox.Services.Api/Configurations/DatabaseConfig.cs:12-16`
-- **Problema:** o Swagger abre, mas clientes e login respondem 500. Na prática, a API não pode ser usada nem testada em Development.
+- **Problema:** o Swagger abre, mas os clientes respondem 500. O login falhou antes da migração com a connection string de SQL Server; em 20/12/2026 ele funcionou com uma cópia do banco local. Na prática, a API não pode ser usada nem testada em Development.
 - **Causa:** a API usa sempre SQL Server para clientes e eventos, enquanto o Identity usa SQLite em Development (`AspNetIdentityConfig.cs:42-46`). Os dois leem a mesma `DefaultConnection`, que só pode servir a um deles. O site não tem o problema porque usa SQLite nos três contextos.
-- **Evidência:** em 20/12/2026, a listagem de clientes falhou com `Cannot open database "Equinox" requested by the login`, no servidor `(localdb)\mssqllocaldb`. A falha do login não foi reproduzida nesse dia; está registrada no `CLAUDE.md`.
+- **Evidência:** em 20/12/2026, a listagem de clientes falhou com `Cannot open database "Equinox" requested by the login`, no servidor `(localdb)\mssqllocaldb`. O login com JWT funcionou nesse dia com a cópia do banco, então a falha anterior do login não foi reproduzida; está registrada no `CLAUDE.md`.
 - **O que fazer:**
   1. Em `DatabaseConfig.cs` da API, usar `UseSqlite` em Development para `EquinoxContext` e `EventStoreSqlContext`, como em `src/Equinox.UI.Web/Configurations/DatabaseConfig.cs:12-21`. Manter SQL Server nos outros ambientes. Não exige pacote novo: o SQLite já chega pelo projeto do Identity.
   2. Em `src/Equinox.Services.Api/appsettings.Development.json`, apontar a `DefaultConnection` para o banco do site. Valor sugerido, a validar: `Data Source=../Equinox.UI.Web/EquinoxProject.db`. O caminho é relativo à pasta de execução, que com `dotnet run` é a do projeto da API. O Claude não tem acesso a esse arquivo, então a edição é manual.
