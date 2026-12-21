@@ -4,6 +4,7 @@ using Equinox.Domain.Models;
 using Equinox.Infra.Data.Mappings;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using NetDevPack.Data;
 using NetDevPack.Domain;
 using NetDevPack.Mediator;
@@ -14,10 +15,14 @@ namespace Equinox.Infra.Data.Context
     public sealed class EquinoxContext : DbContext, IUnitOfWork
     {
         private readonly IMediatorHandler _mediatorHandler;
+        private readonly EventStoreSqlContext _eventStoreContext;
 
-        public EquinoxContext(DbContextOptions<EquinoxContext> options, IMediatorHandler mediatorHandler) : base(options)
+        public EquinoxContext(DbContextOptions<EquinoxContext> options,
+                              IMediatorHandler mediatorHandler,
+                              EventStoreSqlContext eventStoreContext) : base(options)
         {
             _mediatorHandler = mediatorHandler;
+            _eventStoreContext = eventStoreContext;
             ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
             ChangeTracker.AutoDetectChangesEnabled = false;
         }
@@ -39,6 +44,30 @@ namespace Equinox.Infra.Data.Context
         }
 
         public async Task<bool> Commit()
+        {
+            // The event store shares this connection and transaction,
+            // so the events and the data are saved together or not at all
+            _eventStoreContext.Database.SetDbConnection(Database.GetDbConnection());
+
+            await using var transaction = await Database.BeginTransactionAsync();
+            await _eventStoreContext.Database.UseTransactionAsync(transaction.GetDbTransaction());
+
+            try
+            {
+                var success = await PublishEventsAndSave();
+
+                if (success)
+                    await transaction.CommitAsync();
+
+                return success;
+            }
+            finally
+            {
+                await _eventStoreContext.Database.UseTransactionAsync(null);
+            }
+        }
+
+        private async Task<bool> PublishEventsAndSave()
         {
             // Dispatch Domain Events collection. 
             // Choices:

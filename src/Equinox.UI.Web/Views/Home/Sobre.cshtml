@@ -1,0 +1,150 @@
+@{
+    ViewData["Title"] = "Sobre";
+}
+
+<div class="py-4">
+    <h1 class="display-5">Sobre o Equinox Project</h1>
+    <p class="lead">
+        Um projeto open-source de referência em .NET 10 que mostra, na prática, como organizar uma aplicação
+        com arquitetura bem definida: DDD, CQRS e Event Sourcing.
+    </p>
+    <p class="text-muted">
+        Esta é uma versão de estudo, mantida e alterada com Claude Code a partir do projeto original.
+    </p>
+</div>
+
+<h2 class="h3 mt-2">Principais funcionalidades</h2>
+<div class="row">
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text">Cadastro completo de clientes (criar, editar, consultar e excluir), com validação, comandos e eventos.</p>
+                <a class="card-link" asp-area="" asp-controller="Customer" asp-action="Index">Ver lista de clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Histórico de alterações</h5>
+                <p class="card-text">Cada mudança em um cliente vira um evento armazenado, e o histórico pode ser consultado na tela de detalhes.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">API REST</h5>
+                <p class="card-text">API que expõe as mesmas operações do domínio, com autenticação JWT e documentação no Swagger.</p>
+                <a class="card-link" href="https://localhost:5001/swagger" target="_blank" rel="noopener">Ver documentação da API</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Identity</h5>
+                <p class="card-text">Login, registro de usuários e controle de acesso por claims com ASP.NET Identity.</p>
+                <a class="card-link" asp-area="Identity" asp-page="/Account/Login">Ir para o login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h3 mt-4">Arquitetura</h2>
+<p>
+    A solução é dividida em camadas, cada uma com uma responsabilidade clara. As dependências apontam
+    sempre para o domínio, que não conhece banco de dados nem interface.
+</p>
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Projeto</th>
+                <th scope="col">Responsabilidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Equinox.UI.Web</code></td>
+                <td>Aplicação MVC: controllers, views e telas que o usuário acessa.</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Services.Api</code></td>
+                <td>API REST com Swagger, para consumo por outros sistemas.</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Application</code></td>
+                <td>Serviços de aplicação e ViewModels: orquestra os casos de uso e conversa com a UI.</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Domain</code></td>
+                <td>Entidades, comandos, eventos, validações e regras de negócio.</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Domain.Core</code></td>
+                <td>Classes base compartilhadas pelo domínio (entidade, comando, evento, mensagens).</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Infra.Data</code></td>
+                <td>Persistência com EF Core: contextos, mapeamentos, repositórios e Event Store.</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Infra.CrossCutting.Bus</code></td>
+                <td>Barramento em memória que despacha comandos e eventos (MediatR).</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Infra.CrossCutting.Identity</code></td>
+                <td>Autenticação, usuários e autorização por claims.</td>
+            </tr>
+            <tr>
+                <td><code>Equinox.Infra.CrossCutting.IoC</code></td>
+                <td>Registro centralizado da injeção de dependência de todas as camadas.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-6 mb-3">
+        <h2 class="h3">Como uma alteração percorre o sistema</h2>
+        <ol>
+            <li>A tela (ou a API) envia os dados para o serviço de aplicação.</li>
+            <li>O serviço cria um <strong>comando</strong> e o envia pelo barramento.</li>
+            <li>O handler valida o comando e aplica a regra de negócio na entidade.</li>
+            <li>O repositório grava a alteração no banco.</li>
+            <li>Um <strong>evento</strong> é publicado e salvo no Event Store, alimentando o histórico.</li>
+        </ol>
+        <p class="text-muted small mb-0">
+            Consultas seguem outro caminho: leem direto do repositório, sem passar por comandos (CQRS).
+        </p>
+    </div>
+    <div class="col-lg-6 mb-3">
+        <h2 class="h3">Tecnologias</h2>
+        <ul class="list-inline">
+            <li class="list-inline-item badge bg-secondary">.NET 10</li>
+            <li class="list-inline-item badge bg-secondary">ASP.NET MVC</li>
+            <li class="list-inline-item badge bg-secondary">ASP.NET Web API</li>
+            <li class="list-inline-item badge bg-secondary">ASP.NET Identity</li>
+            <li class="list-inline-item badge bg-secondary">EF Core</li>
+            <li class="list-inline-item badge bg-secondary">AutoMapper</li>
+            <li class="list-inline-item badge bg-secondary">FluentValidation</li>
+            <li class="list-inline-item badge bg-secondary">MediatR</li>
+            <li class="list-inline-item badge bg-secondary">Swagger UI</li>
+        </ul>
+
+        <h2 class="h3 mt-3">Como executar</h2>
+        <ol class="mb-0">
+            <li>Instale o SDK do .NET 10.</li>
+            <li>Rode <code>dotnet run --project src/Equinox.UI.Web</code> para abrir o site.</li>
+            <li>Rode <code>dotnet run --project src/Equinox.Services.Api</code> para subir a API.</li>
+        </ol>
+    </div>
+</div>
+
+<hr class="my-4" />
+<p>
+    Projeto original criado por Eduardo Pires:
+    <a href="https://github.com/EduardoPires/EquinoxProject" target="_blank" rel="noopener">EquinoxProject no GitHub</a>
+</p>

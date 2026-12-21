@@ -4,39 +4,43 @@
     ViewData["Title"] = "Delete Customer";
 }
 
-<h2>@ViewData["Title"]</h2>
-
-<form asp-action="Delete">
-    <vc:summary />
-
-    <h3>Are you sure you want to delete the @Model.Name?</h3>
+<div class="page-header">
     <div>
-        <hr />
-        <dl class="dl-horizontal">
-            <dt>
-                @Html.DisplayNameFor(model => model.Name)
-            </dt>
-            <dd>
-                @Html.DisplayFor(model => model.Name)
-            </dd>
-            <dt>
-                @Html.DisplayNameFor(model => model.Email)
-            </dt>
-            <dd>
-                @Html.DisplayFor(model => model.Email)
-            </dd>
-            <dt>
-                @Html.DisplayNameFor(model => model.BirthDate)
-            </dt>
-            <dd>
-                @Html.DisplayFor(model => model.BirthDate)
-            </dd>
-        </dl>
-
-
-        <div class="form-actions no-color">
-            <input type="submit" value="Delete" class="btn btn-danger" />
-            <a asp-action="Index" class="btn btn-info">Back to List</a>
-        </div>
+        <a asp-action="Index" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to List</a>
+        <h1 class="page-title">@ViewData["Title"]</h1>
     </div>
-</form>
+</div>
+
+<div class="panel panel-form panel-danger">
+    <form asp-action="Delete">
+        <vc:summary />
+
+        <div class="danger-callout">
+            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+            <div>
+                <strong>Are you sure you want to delete the @Model.Name?</strong>
+                <p class="mb-0">Esta ação remove o cliente da lista.</p>
+            </div>
+        </div>
+
+    <dl class="detail-list">
+        <div>
+            <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+            <dd>@Html.DisplayFor(model => model.Name)</dd>
+        </div>
+        <div>
+            <dt>@Html.DisplayNameFor(model => model.Email)</dt>
+            <dd>@Html.DisplayFor(model => model.Email)</dd>
+        </div>
+        <div>
+            <dt>@Html.DisplayNameFor(model => model.BirthDate)</dt>
+            <dd>@Html.DisplayFor(model => model.BirthDate)</dd>
+        </div>
+    </dl>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-light">Back to List</a>
+            <button type="submit" class="btn btn-danger"><i class="fas fa-trash-alt mr-1" aria-hidden="true"></i> Delete</button>
+        </div>
+    </form>
+</div>

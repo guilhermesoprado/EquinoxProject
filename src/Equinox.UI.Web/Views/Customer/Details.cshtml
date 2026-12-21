@@ -4,32 +4,37 @@
     ViewData["Title"] = "Customer Details";
 }
 
-<h2>@ViewData["Title"]</h2>
-
-<div>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd>
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt>
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd>
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt>
-            @Html.DisplayNameFor(model => model.BirthDate)
-        </dt>
-        <dd>
-            @Html.DisplayFor(model => model.BirthDate)
-        </dd>
-    </dl>
+<div class="page-header">
+    <div>
+        <a asp-action="Index" class="back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to List</a>
+        <h1 class="page-title">@ViewData["Title"]</h1>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a> 
-    <a asp-action="Index" class="btn btn-info">Back to List</a>
+
+<div class="panel panel-form">
+    <div class="profile-head">
+        <span class="avatar avatar-lg">@(string.IsNullOrEmpty(Model.Name) ? "?" : Model.Name.Substring(0, 1).ToUpperInvariant())</span>
+        <div>
+            <h2>@Model.Name</h2>
+            <span class="text-muted">@Model.Email</span>
+        </div>
+    </div>
+    <dl class="detail-list">
+        <div>
+            <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+            <dd>@Html.DisplayFor(model => model.Name)</dd>
+        </div>
+        <div>
+            <dt>@Html.DisplayNameFor(model => model.Email)</dt>
+            <dd>@Html.DisplayFor(model => model.Email)</dd>
+        </div>
+        <div>
+            <dt>@Html.DisplayNameFor(model => model.BirthDate)</dt>
+            <dd>@Html.DisplayFor(model => model.BirthDate)</dd>
+        </div>
+    </dl>
+    <div class="form-actions">
+        <a asp-action="Index" class="btn btn-light">Back to List</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary"><i class="fas fa-pen mr-1" aria-hidden="true"></i> Edit</a>
+    </div>
 </div>

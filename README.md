@@ -22,15 +22,15 @@ Check my online courses at [desenvolvedor.io](https://desenvolvedor.io)
 
 Also you can run the Equinox Project in Visual Studio Code (Windows, Linux or MacOS).
 
-To know more about how to setup your enviroment visit the [Microsoft .NET Download Guide](https://www.microsoft.com/net/download)
+To know more about how to setup your environment visit the [Microsoft .NET Download Guide](https://www.microsoft.com/net/download)
 
 ## Technologies implemented:
 
-- ASP.NET 9.0
+- ASP.NET 10.0
  - ASP.NET MVC Core 
  - ASP.NET WebApi Core with JWT Bearer Authentication
  - ASP.NET Identity Core
-- Entity Framework Core 9.0
+- Entity Framework Core 10.0
 - Custom Automatic Mapping (no more AutoMapper)
 - FluentValidator
 - NetDevPack.SimpleMediator (no more MediatR)
