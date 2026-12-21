@@ -4,7 +4,7 @@ Orientações para o Claude Code (claude.ai/code) ao trabalhar neste repositóri
 
 ## Comandos
 
-Execute na raiz do repositório. Os projetos usam .NET 9 (`net9.0`), embora o README diga .NET 10.
+Execute na raiz do repositório. Os projetos usam .NET 10 (`net10.0`).
 
 ```bash
 dotnet build Equinox.sln

@@ -1,6 +1,6 @@
 # Arquitetura do Equinox
 
-O Equinox é um cadastro de clientes com duas entradas, um site MVC e uma API REST, sobre as mesmas camadas de aplicação, domínio e dados. Todos os projetos usam **.NET 9** (`net9.0` em cada `.csproj`), embora o [AGENTS.md](../AGENTS.md) e o [README](../README.md) falem em .NET 10.
+O Equinox é um cadastro de clientes com duas entradas, um site MVC e uma API REST, sobre as mesmas camadas de aplicação, domínio e dados. Todos os projetos usam **.NET 10** (`net10.0` em cada `.csproj`).
 
 ## Projetos da solution
 
@@ -100,6 +100,5 @@ Este documento vem da leitura do código. Compilei a solution e os 7 testes de a
 - **Se a API funciona em Development:** depende de como `DefaultConnection` atende SQLite e SQL Server ao mesmo tempo.
 - **Como criar o banco SQL Server:** as migrations foram geradas para SQLite. Existe o [GenerateDataBase.sql](../sql/GenerateDataBase.sql), de 2016, e não confirmei se ele bate com o modelo atual.
 - **Se as rotas nativas do Identity servem para algo:** a API também publica `/login`, `/register` e outras (`MapIdentityApi` em [Program.cs](../src/Equinox.Services.Api/Program.cs)), ocultas no Swagger. Não testei se o token delas é aceito em `/customer`.
-- **Se o Docker funciona:** os Dockerfiles ([site](../src/Equinox.UI.Web/Dockerfile), [API](../src/Equinox.Services.Api/Dockerfile)) usam imagens .NET 6, e os projetos são `net9.0`. Tudo indica que falham, mas não testei.
+- **Se o Docker funciona:** os Dockerfiles ([site](../src/Equinox.UI.Web/Dockerfile), [API](../src/Equinox.Services.Api/Dockerfile)) usam imagens .NET 10, mas não testei. Essas imagens escutam na porta 8080, os arquivos expõem a 80, e os caminhos `COPY` do site parecem errados.
 - **Para que serve o `ApplicationDbContext`:** [está no site](../src/Equinox.UI.Web/Data/ApplicationDbContext.cs) com migrations próprias, mas nada o registra. Parece sobra do template.
-- **Qual é a versão pretendida do .NET:** o AGENTS.md diz .NET 10 e manda instalar o SDK 9; o [CI](../.github/workflows/dotnet-core.yml) usa 9. Não sei se há migração planejada.
